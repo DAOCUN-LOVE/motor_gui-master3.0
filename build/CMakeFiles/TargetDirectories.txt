@@ -1,0 +1,5 @@
+/home/daocunbaoyue/桌面/motor_gui-master3.0/build/CMakeFiles/motor_gui.dir
+/home/daocunbaoyue/桌面/motor_gui-master3.0/build/CMakeFiles/edit_cache.dir
+/home/daocunbaoyue/桌面/motor_gui-master3.0/build/CMakeFiles/rebuild_cache.dir
+/home/daocunbaoyue/桌面/motor_gui-master3.0/build/CMakeFiles/motor_gui_autogen_timestamp_deps.dir
+/home/daocunbaoyue/桌面/motor_gui-master3.0/build/CMakeFiles/motor_gui_autogen.dir
