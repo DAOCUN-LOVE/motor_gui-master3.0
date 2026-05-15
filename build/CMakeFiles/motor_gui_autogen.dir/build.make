@@ -71,7 +71,7 @@ CMakeFiles/motor_gui_autogen: motor_gui_autogen/timestamp
 motor_gui_autogen/timestamp: /usr/lib/qt5/bin/moc
 motor_gui_autogen/timestamp: CMakeFiles/motor_gui_autogen.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/daocunbaoyue/桌面/motor_gui-master3.0/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Automatic MOC for target motor_gui"
-	/usr/bin/cmake -E cmake_autogen /home/daocunbaoyue/桌面/motor_gui-master3.0/build/CMakeFiles/motor_gui_autogen.dir/AutogenInfo.json ""
+	/usr/bin/cmake -E cmake_autogen /home/daocunbaoyue/桌面/motor_gui-master3.0/build/CMakeFiles/motor_gui_autogen.dir/AutogenInfo.json Debug
 	/usr/bin/cmake -E touch /home/daocunbaoyue/桌面/motor_gui-master3.0/build/motor_gui_autogen/timestamp
 
 motor_gui_autogen: CMakeFiles/motor_gui_autogen

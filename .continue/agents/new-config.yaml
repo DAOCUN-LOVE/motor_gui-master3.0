@@ -1,0 +1,19 @@
+name: Local Config
+version: 1.0.0
+schema: v1
+models:
+  - name: DeepSeek Chat
+    provider: openai
+    model: deepseek-v4-flash
+    apiKey: sk-d40ca7bcbdba456e95a6d72fd37cfe6c
+    apiBase: https://api.deepseek.com
+  - name: DeepSeek Coder
+    provider: openai
+    model: deepseek-v4-flash
+    apiKey: sk-d40ca7bcbdba456e95a6d72fd37cfe6c
+    apiBase: https://api.deepseek.com
+  - name: DeepSeek Reasoner
+    provider: openai
+    model: deepseek-v4-pro
+    apiKey: sk-d40ca7bcbdba456e95a6d72fd37cfe6c
+    apiBase: https://api.deepseek.com

@@ -58,9 +58,9 @@ void MotorWorker::start()
     emit statusMessage(QString("电机 ID %1 已使能").arg(m_motorId));
 
     // 创建PID控制器
-    // Keep PID feedback and setpoint in the same unit (RPM).
-    m_feedback_rpm = 0.0f;
-    m_pid = new Pid::PidPosition(M6020_SPEED_PID_CONFIG, m_feedback_rpm);
+    // 使用角速度（rad/s）作为反馈，与demo2保持一致
+    m_feedback_rad = 0.0f;
+    m_pid = new Pid::PidPosition(M6020_SPEED_PID_CONFIG, m_feedback_rad);
     m_motor->setCtrl(*m_pid);
     emit statusMessage("PID 控制器已绑定");
 
@@ -89,8 +89,8 @@ void MotorWorker::stop()
 
 void MotorWorker::setTargetRpm(float rpm)
 {
-    m_target_rpm = rpm;
-    emit statusMessage(QString("目标转速已设置为 %1 RPM").arg(rpm));
+    m_target_rad = rpm;
+    emit statusMessage(QString("目标角速度已设置为 %1 rad/s").arg(rpm));
 }
 
 void MotorWorker::setPidParams(float kp, float ki, float kd)
@@ -117,8 +117,12 @@ void MotorWorker::onControlTick()
     }
 
     // Refresh feedback first; PID reads this value by reference.
-    m_feedback_rpm = static_cast<float>(m_motor->motor_measure_.speed_rpm);
-    m_motor->set(m_target_rpm);
+    // 使用角速度（rad/s）作为反馈
+    m_feedback_rad = m_motor->data_.output_angular_velocity;
+
+    // 目标角速度直接使用rad/s
+    m_motor->set(m_target_rad);
+
     float rpm = m_motor->motor_measure_.speed_rpm;
     float current = m_motor->motor_measure_.given_current;
     float output_angular_velocity = m_motor->data_.output_angular_velocity;
@@ -126,12 +130,12 @@ void MotorWorker::onControlTick()
 
     if (++m_debugTickCount >= 200) {
         m_debugTickCount = 0;
-        emit statusMessage(QString("调试: target=%1 rpm, feedback=%2 rpm, command=%3, current=%4 mA")
-                               .arg(m_target_rpm)
-                               .arg(rpm)
+        emit statusMessage(QString("调试: target=%1 rad/s, feedback=%2 rad/s, command=%3, current=%4 mA")
+                               .arg(m_target_rad)
+                               .arg(output_angular_velocity)
                                .arg(m_motor->give_current)
                                .arg(current));
     }
 
-    emit dataUpdated(rpm, current, m_target_rpm, output_angular_velocity, output_linear_velocity);
+    emit dataUpdated(rpm, current, m_target_rad, output_angular_velocity, output_linear_velocity);
 }

@@ -40,8 +40,8 @@ private:
     Hardware::DJIMotor* m_motor = nullptr;
     Pid::PidPosition* m_pid = nullptr;
     QTimer* m_timer = nullptr;
-    float m_target_rpm = 3.0f;
-    float m_feedback_rpm = 0.0f;
+    float m_target_rad = 0.5f;  // 目标角速度（rad/s）
+    float m_feedback_rad = 0.0f;  // 角速度反馈（rad/s）
     int m_motorId;
     bool m_initialized = false;   // 标记是否已初始化过（用于避免重复初始化CAN等）
     int m_debugTickCount = 0;
