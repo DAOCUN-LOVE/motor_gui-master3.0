@@ -137,5 +137,6 @@ void MotorWorker::onControlTick()
                                .arg(current));
     }
 
-    emit dataUpdated(rpm, current, m_target_rad, output_angular_velocity, output_linear_velocity);
+    // 发送角速度（rad/s）而非RPM，保持单位一致
+    emit dataUpdated(output_angular_velocity, current, m_target_rad, output_angular_velocity, output_linear_velocity);
 }

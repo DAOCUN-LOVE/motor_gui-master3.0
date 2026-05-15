@@ -50,10 +50,10 @@ void MotorPanel::setupUI()
     mainLayout->addLayout(titleLayout);
 
     m_rpmSeries = new QLineSeries();
-    m_rpmSeries->setName("转速 (RPM)");
+    m_rpmSeries->setName("角速度 (rad/s)");
     m_rpmSeries->setColor(Qt::red);
     m_targetSeries = new QLineSeries();
-    m_targetSeries->setName("目标转速 (RPM)");
+    m_targetSeries->setName("目标角速度 (rad/s)");
     m_targetSeries->setColor(Qt::darkGreen);
     m_currentSeries = new QLineSeries();
     m_currentSeries->setName("电流 (mA)");
@@ -76,7 +76,7 @@ void MotorPanel::setupUI()
     m_currentSeries->attachAxis(axisX);
 
     QValueAxis *axisYRpm = new QValueAxis();
-    axisYRpm->setTitleText("转速 (RPM)");
+    axisYRpm->setTitleText("角速度 (rad/s)");
     axisYRpm->setRange(-10, 100);
     chart->addAxis(axisYRpm, Qt::AlignLeft);
     m_rpmSeries->attachAxis(axisYRpm);
@@ -128,10 +128,10 @@ void MotorPanel::setupUI()
     pidGroup->setLayout(pidForm);
     ctrlLayout->addWidget(pidGroup);
 
-    QGroupBox *targetGroup = new QGroupBox("目标转速");
+    QGroupBox *targetGroup = new QGroupBox("目标角速度");
     QFormLayout *targetForm = new QFormLayout();
-    m_targetRpmEdit = new QLineEdit("3");
-    targetForm->addRow("RPM:", m_targetRpmEdit);
+    m_targetRpmEdit = new QLineEdit("0.5");
+    targetForm->addRow("rad/s:", m_targetRpmEdit);
     QPushButton *setTargetBtn = new QPushButton("设置");
     connect(setTargetBtn, &QPushButton::clicked, this, &MotorPanel::onSetTargetClicked);
     targetForm->addRow(setTargetBtn);
@@ -258,7 +258,7 @@ void MotorPanel::onUiRefreshTick()
 
     if (++m_logCount >= 50) {
         m_logCount = 0;
-        m_logWidget->append(QString("目标: %1 RPM, 实际: %2 RPM, 电流: %3 mA")
+        m_logWidget->append(QString("目标: %1 rad/s, 实际: %2 rad/s, 电流: %3 mA")
                             .arg(m_latestTarget).arg(m_latestRpm).arg(m_latestCurrent));
         m_logWidget->verticalScrollBar()->setValue(m_logWidget->verticalScrollBar()->maximum());
     }
