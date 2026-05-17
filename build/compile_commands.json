@@ -31,6 +31,12 @@
 },
 {
   "directory": "/home/daocunbaoyue/桌面/motor_gui-master3.0/build",
+  "command": "/usr/bin/g++ -DQT_CHARTS_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/daocunbaoyue/桌面/motor_gui-master3.0/build/motor_gui_autogen/include -I/home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include -I/home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/3rdparty/include -isystem /usr/include/x86_64-linux-gnu/qt5 -isystem /usr/include/x86_64-linux-gnu/qt5/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt5/QtGui -isystem /usr/include/x86_64-linux-gnu/qt5/QtCore -isystem /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt5/QtCharts -g -std=gnu++20 -fPIC -o CMakeFiles/motor_gui.dir/src/ConfigManager.cpp.o -c /home/daocunbaoyue/桌面/motor_gui-master3.0/src/ConfigManager.cpp",
+  "file": "/home/daocunbaoyue/桌面/motor_gui-master3.0/src/ConfigManager.cpp",
+  "output": "CMakeFiles/motor_gui.dir/src/ConfigManager.cpp.o"
+},
+{
+  "directory": "/home/daocunbaoyue/桌面/motor_gui-master3.0/build",
   "command": "/usr/bin/g++ -DQT_CHARTS_LIB -DQT_CORE_LIB -DQT_GUI_LIB -DQT_WIDGETS_LIB -I/home/daocunbaoyue/桌面/motor_gui-master3.0/build/motor_gui_autogen/include -I/home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include -I/home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/3rdparty/include -isystem /usr/include/x86_64-linux-gnu/qt5 -isystem /usr/include/x86_64-linux-gnu/qt5/QtWidgets -isystem /usr/include/x86_64-linux-gnu/qt5/QtGui -isystem /usr/include/x86_64-linux-gnu/qt5/QtCore -isystem /usr/lib/x86_64-linux-gnu/qt5/mkspecs/linux-g++ -isystem /usr/include/x86_64-linux-gnu/qt5/QtCharts -g -std=gnu++20 -fPIC -o CMakeFiles/motor_gui.dir/ControlLib/src/can.cpp.o -c /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/src/can.cpp",
   "file": "/home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/src/can.cpp",
   "output": "CMakeFiles/motor_gui.dir/ControlLib/src/can.cpp.o"

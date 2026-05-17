@@ -9,10 +9,12 @@
 #include <QCheckBox>
 #include <QSpinBox>
 #include <QTimer>
-#include <QtCharts>                  // 包含整个 Charts 模块
+#include <QComboBox>
+#include <QtCharts>
 #include "MotorWorker.h"
+#include "ConfigManager.h"
 
-using namespace QtCharts;            // 引入 QtCharts 命名空间
+using namespace QtCharts;
 
 class MotorPanel : public QWidget
 {
@@ -37,6 +39,10 @@ private slots:
     void onStatusMessage(const QString &msg);
     void updateSeriesVisibility();
     void onUiRefreshTick();
+    void onConfigSelected(int index);
+    void onSaveConfigClicked();
+    void onDeleteConfigClicked();
+    void refreshConfigList();
 
 private:
     void setupUI();
@@ -45,8 +51,8 @@ private:
     int m_motorId;
     MotorWorker *m_worker = nullptr;
     QThread *m_workerThread = nullptr;
+    ConfigManager *m_configManager = nullptr;
 
-    // GUI 控件（直接使用类名，无需 QtCharts:: 前缀）
     QLineSeries *m_rpmSeries;
     QLineSeries *m_targetSeries;
     QLineSeries *m_currentSeries;
@@ -58,6 +64,8 @@ private:
     QCheckBox *m_showTargetCheck;
     QCheckBox *m_showCurrentCheck;
     QSpinBox *m_refreshIntervalSpin = nullptr;
+    QComboBox *m_configComboBox = nullptr;
+    QLineEdit *m_configNameEdit = nullptr;
 
     QList<QPointF> m_rpmBuffer;
     QList<QPointF> m_targetBuffer;

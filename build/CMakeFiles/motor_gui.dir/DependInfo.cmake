@@ -15,6 +15,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/src/pid.cpp" "CMakeFiles/motor_gui.dir/ControlLib/src/pid.cpp.o" "gcc" "CMakeFiles/motor_gui.dir/ControlLib/src/pid.cpp.o.d"
   "/home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/src/user_lib.cpp" "CMakeFiles/motor_gui.dir/ControlLib/src/user_lib.cpp.o" "gcc" "CMakeFiles/motor_gui.dir/ControlLib/src/user_lib.cpp.o.d"
   "/home/daocunbaoyue/桌面/motor_gui-master3.0/build/motor_gui_autogen/mocs_compilation.cpp" "CMakeFiles/motor_gui.dir/motor_gui_autogen/mocs_compilation.cpp.o" "gcc" "CMakeFiles/motor_gui.dir/motor_gui_autogen/mocs_compilation.cpp.o.d"
+  "/home/daocunbaoyue/桌面/motor_gui-master3.0/src/ConfigManager.cpp" "CMakeFiles/motor_gui.dir/src/ConfigManager.cpp.o" "gcc" "CMakeFiles/motor_gui.dir/src/ConfigManager.cpp.o.d"
   "/home/daocunbaoyue/桌面/motor_gui-master3.0/src/MainWindow.cpp" "CMakeFiles/motor_gui.dir/src/MainWindow.cpp.o" "gcc" "CMakeFiles/motor_gui.dir/src/MainWindow.cpp.o.d"
   "/home/daocunbaoyue/桌面/motor_gui-master3.0/src/MotorPanel.cpp" "CMakeFiles/motor_gui.dir/src/MotorPanel.cpp.o" "gcc" "CMakeFiles/motor_gui.dir/src/MotorPanel.cpp.o.d"
   "/home/daocunbaoyue/桌面/motor_gui-master3.0/src/MotorWorker.cpp" "CMakeFiles/motor_gui.dir/src/MotorWorker.cpp.o" "gcc" "CMakeFiles/motor_gui.dir/src/MotorWorker.cpp.o.d"

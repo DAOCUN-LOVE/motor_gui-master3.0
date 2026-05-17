@@ -17,6 +17,7 @@ add_executable(motor_gui
     src/MainWindow.cpp
     src/MotorWorker.cpp
     src/MotorPanel.cpp
+    src/ConfigManager.cpp
     ${CONTROLLIB_SRC}
 )
 

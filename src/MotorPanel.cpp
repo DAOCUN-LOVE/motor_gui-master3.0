@@ -6,12 +6,16 @@
 #include <QGroupBox>
 #include <QtCharts>
 #include <QDebug>
+#include <QInputDialog>
 
 using namespace QtCharts;
 
 MotorPanel::MotorPanel(int motorId, QWidget *parent)
     : QWidget(parent), m_motorId(motorId)
 {
+    m_configManager = new ConfigManager(this);
+    connect(m_configManager, &ConfigManager::configListChanged, this, &MotorPanel::refreshConfigList);
+
     setupUI();
 
     m_worker = new MotorWorker(motorId);
@@ -26,6 +30,8 @@ MotorPanel::MotorPanel(int motorId, QWidget *parent)
 
     m_startBtn->setEnabled(true);
     m_stopBtn->setEnabled(false);
+
+    refreshConfigList();
 }
 
 MotorPanel::~MotorPanel()
@@ -113,6 +119,34 @@ void MotorPanel::setupUI()
     mainLayout->addLayout(curveToggleLayout);
 
     QHBoxLayout *ctrlLayout = new QHBoxLayout();
+
+    QGroupBox *configGroup = new QGroupBox("配置管理");
+    QVBoxLayout *configLayout = new QVBoxLayout();
+    QHBoxLayout *configSelectLayout = new QHBoxLayout();
+    configSelectLayout->addWidget(new QLabel("选择配置:"));
+    m_configComboBox = new QComboBox();
+    connect(m_configComboBox, QOverload<int>::of(&QComboBox::activated), this, &MotorPanel::onConfigSelected);
+    configSelectLayout->addWidget(m_configComboBox);
+    configLayout->addLayout(configSelectLayout);
+
+    QHBoxLayout *configNameLayout = new QHBoxLayout();
+    configNameLayout->addWidget(new QLabel("配置名称:"));
+    m_configNameEdit = new QLineEdit();
+    m_configNameEdit->setPlaceholderText("输入新配置名称");
+    configNameLayout->addWidget(m_configNameEdit);
+    configLayout->addLayout(configNameLayout);
+
+    QHBoxLayout *configBtnLayout = new QHBoxLayout();
+    QPushButton *saveConfigBtn = new QPushButton("保存当前");
+    connect(saveConfigBtn, &QPushButton::clicked, this, &MotorPanel::onSaveConfigClicked);
+    QPushButton *deleteConfigBtn = new QPushButton("删除选中");
+    connect(deleteConfigBtn, &QPushButton::clicked, this, &MotorPanel::onDeleteConfigClicked);
+    configBtnLayout->addWidget(saveConfigBtn);
+    configBtnLayout->addWidget(deleteConfigBtn);
+    configLayout->addLayout(configBtnLayout);
+
+    configGroup->setLayout(configLayout);
+    ctrlLayout->addWidget(configGroup);
 
     QGroupBox *pidGroup = new QGroupBox("PID 参数");
     QFormLayout *pidForm = new QFormLayout();
@@ -275,4 +309,86 @@ void MotorPanel::updateSeriesVisibility()
     if (!m_targetSeries || !m_currentSeries) return;
     m_targetSeries->setVisible(m_showTargetCheck && m_showTargetCheck->isChecked());
     m_currentSeries->setVisible(m_showCurrentCheck && m_showCurrentCheck->isChecked());
+}
+
+void MotorPanel::refreshConfigList()
+{
+    if (!m_configComboBox) return;
+
+    QString currentConfig = m_configComboBox->currentText();
+    m_configComboBox->clear();
+
+    QStringList configs = m_configManager->getConfigNames();
+    m_configComboBox->addItem("-- 选择配置 --");
+    m_configComboBox->addItems(configs);
+
+    int index = configs.indexOf(currentConfig);
+    if (index >= 0) {
+        m_configComboBox->setCurrentIndex(index + 1);
+    } else {
+        m_configComboBox->setCurrentIndex(0);
+    }
+}
+
+void MotorPanel::onConfigSelected(int index)
+{
+    if (index <= 0 || !m_worker) return;
+
+    QString configName = m_configComboBox->itemText(index);
+    PidConfig config = m_configManager->getConfig(configName);
+
+    m_kpEdit->setText(QString::number(config.kp));
+    m_kiEdit->setText(QString::number(config.ki));
+    m_kdEdit->setText(QString::number(config.kd));
+    m_targetRpmEdit->setText(QString::number(config.targetRad));
+
+    QMetaObject::invokeMethod(m_worker, "setPidParams", Qt::QueuedConnection,
+                              Q_ARG(float, config.kp), Q_ARG(float, config.ki), Q_ARG(float, config.kd));
+    QMetaObject::invokeMethod(m_worker, "setTargetRpm", Qt::QueuedConnection,
+                              Q_ARG(float, config.targetRad));
+
+    m_logWidget->append(QString("已加载配置: %1").arg(configName));
+}
+
+void MotorPanel::onSaveConfigClicked()
+{
+    QString configName = m_configNameEdit->text().trimmed();
+    if (configName.isEmpty()) {
+        m_logWidget->append("错误: 请输入配置名称");
+        return;
+    }
+
+    bool ok1, ok2, ok3, ok4;
+    float kp = m_kpEdit->text().toFloat(&ok1);
+    float ki = m_kiEdit->text().toFloat(&ok2);
+    float kd = m_kdEdit->text().toFloat(&ok3);
+    float targetRad = m_targetRpmEdit->text().toFloat(&ok4);
+
+    if (!ok1 || !ok2 || !ok3 || !ok4) {
+        m_logWidget->append("错误: PID参数或目标角速度格式错误");
+        return;
+    }
+
+    m_configManager->saveConfig(configName, kp, ki, kd, targetRad);
+    m_logWidget->append(QString("已保存配置: %1").arg(configName));
+    m_configNameEdit->clear();
+}
+
+void MotorPanel::onDeleteConfigClicked()
+{
+    int index = m_configComboBox->currentIndex();
+    if (index <= 0) {
+        m_logWidget->append("错误: 请先选择一个配置");
+        return;
+    }
+
+    QString configName = m_configComboBox->itemText(index);
+    QMessageBox::StandardButton reply = QMessageBox::question(this, "确认删除",
+        QString("确定要删除配置 '%1' 吗?").arg(configName),
+        QMessageBox::Yes | QMessageBox::No);
+
+    if (reply == QMessageBox::Yes) {
+        m_configManager->deleteConfig(configName);
+        m_logWidget->append(QString("已删除配置: %1").arg(configName));
+    }
 }

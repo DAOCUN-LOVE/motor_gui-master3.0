@@ -14,6 +14,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/motor_gui.dir/ControlLib/src/user_lib.cpp.o.d"
   "CMakeFiles/motor_gui.dir/motor_gui_autogen/mocs_compilation.cpp.o"
   "CMakeFiles/motor_gui.dir/motor_gui_autogen/mocs_compilation.cpp.o.d"
+  "CMakeFiles/motor_gui.dir/src/ConfigManager.cpp.o"
+  "CMakeFiles/motor_gui.dir/src/ConfigManager.cpp.o.d"
   "CMakeFiles/motor_gui.dir/src/MainWindow.cpp.o"
   "CMakeFiles/motor_gui.dir/src/MainWindow.cpp.o.d"
   "CMakeFiles/motor_gui.dir/src/MotorPanel.cpp.o"
