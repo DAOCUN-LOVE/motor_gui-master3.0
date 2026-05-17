@@ -13,7 +13,7 @@ constexpr Pid::PidConfig M6020_SPEED_PID_CONFIG{
     50.f,       // ki
     10.0f,       // kd
     30000.0f,   // max_out
-    5000.0f,    // max_iout
+    15000.0f,    // max_iout
 };
 
 constexpr Pid::PidConfig M6020_POSITION_PID_CONFIG{
