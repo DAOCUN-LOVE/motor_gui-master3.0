@@ -6,7 +6,7 @@ add_compile_options(-D__DEBUG__)
 
 include_directories(include 3rdparty/include)
 
-file(GLOB_RECURSE SOURCE demo/demo2.cpp ./src/*.cpp ./src/*.cc)
+file(GLOB_RECURSE SOURCE demo/demo3.cpp ./src/*.cpp ./src/*.cc)
 
 if (NOT EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/3rdparty/lib/libserial.a)
     execute_process(

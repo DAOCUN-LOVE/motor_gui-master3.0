@@ -16,10 +16,12 @@ public:
     ~MotorWorker();
 
 public slots:
-    void start();           // 启动控制循环（在子线程中调用）
-    void stop();            // 停止控制循环
-    void setTargetRpm(float rpm);
+    void start();
+    void stop();
+    void setTargetPosition(float position);
+    void setMaxSpeed(float max_speed);
     void setPidParams(float kp, float ki, float kd);
+    void setPositionPidParams(float kp, float ki, float kd);
 
 private slots:
     void onControlTick();
@@ -27,23 +29,32 @@ private slots:
 signals:
     void dataUpdated(float rpm,
                      float current,
-                     float target_rpm,
+                     float target,
                      float output_angular_velocity,
                      float output_linear_velocity);
     void statusMessage(const QString &msg);
     void finished();
 
 private:
-    void cleanup();         // 清理电机/PID资源（但不删除对象本身）
+    void cleanup();
+    void initPositionMode();
 
     std::atomic<bool> m_running{false};
     Hardware::DJIMotor* m_motor = nullptr;
-    Pid::PidPosition* m_pid = nullptr;
+
+    Pid::PidPosition* m_speedPid = nullptr;
+    Pid::PidRad* m_positionPid = nullptr;
+
     QTimer* m_timer = nullptr;
-    float m_target_rad = 0.5f;  // 目标角速度（rad/s）
-    float m_feedback_rad = 0.0f;  // 角速度反馈（rad/s）
+
+    float m_target_rad = 0.5f;
+    float m_feedback_rad = 0.0f;
+    float m_target_position = 0.0f;
+    float m_feedback_position = 0.0f;
+    float m_max_speed = 3.0f;
+
     int m_motorId;
-    bool m_initialized = false;   // 标记是否已初始化过（用于避免重复初始化CAN等）
+    bool m_initialized = false;
     int m_debugTickCount = 0;
 };
 

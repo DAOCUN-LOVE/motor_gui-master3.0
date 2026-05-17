@@ -1,7 +1,7 @@
 CMakeFiles/motor_gui.dir/ControlLib/src/can.cpp.o: \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/src/can.cpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/can.cpp \
  /usr/include/stdc-predef.h \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/can.hpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/can.hpp \
  /usr/include/linux/can.h /usr/include/linux/types.h \
  /usr/include/x86_64-linux-gnu/asm/types.h \
  /usr/include/asm-generic/types.h /usr/include/asm-generic/int-ll64.h \
@@ -159,7 +159,7 @@ CMakeFiles/motor_gui.dir/ControlLib/src/can.cpp.o: \
  /usr/include/c++/13/bits/uses_allocator.h \
  /usr/include/c++/13/bits/uses_allocator_args.h /usr/include/c++/13/tuple \
  /usr/include/c++/13/bits/ranges_util.h \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/callback.hpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/callback.hpp \
  /usr/include/c++/13/functional /usr/include/c++/13/bits/std_function.h \
  /usr/include/c++/13/typeinfo /usr/include/c++/13/unordered_map \
  /usr/include/c++/13/bits/unordered_map.h \
@@ -180,5 +180,5 @@ CMakeFiles/motor_gui.dir/ControlLib/src/can.cpp.o: \
  /usr/include/c++/13/bits/stl_tempbuf.h /usr/include/c++/13/map \
  /usr/include/c++/13/bits/stl_tree.h /usr/include/c++/13/bits/stl_map.h \
  /usr/include/c++/13/bits/stl_multimap.h \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/user_lib.hpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/user_lib.hpp \
  /usr/include/c++/13/cstring /usr/include/string.h /usr/include/strings.h

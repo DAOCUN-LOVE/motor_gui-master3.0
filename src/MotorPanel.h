@@ -32,7 +32,9 @@ private slots:
     void onStartClicked();
     void onStopClicked();
     void onApplyPidClicked();
-    void onSetTargetClicked();
+    void onApplyPositionPidClicked();
+    void onSetPositionTargetClicked();
+    void onSetMaxSpeedClicked();
     void onDataReceived(float rpm, float current, float target);
     void onStatusMessage(const QString &msg);
     void updateSeriesVisibility();
@@ -52,7 +54,9 @@ private:
     QLineSeries *m_currentSeries;
     QChartView *m_chartView;
     QLineEdit *m_kpEdit, *m_kiEdit, *m_kdEdit;
-    QLineEdit *m_targetRpmEdit;
+    QLineEdit *m_posKpEdit, *m_posKiEdit, *m_posKdEdit;
+    QLineEdit *m_targetPositionEdit;
+    QLineEdit *m_maxSpeedEdit;
     QTextEdit *m_logWidget;
     QPushButton *m_startBtn, *m_stopBtn;
     QCheckBox *m_showTargetCheck;

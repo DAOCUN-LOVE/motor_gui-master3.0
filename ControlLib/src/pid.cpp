@@ -38,4 +38,10 @@ namespace Pid
         out = Pout + Iout + Dout;
         out = std::clamp(out, -max_out, max_out);
     }
+
+    void PidRad::clean() {
+        err = last_err = 0.f;
+        Pout = Iout = Dout = 0.f;
+        out = 0.f;
+    }
 }  // namespace Pid

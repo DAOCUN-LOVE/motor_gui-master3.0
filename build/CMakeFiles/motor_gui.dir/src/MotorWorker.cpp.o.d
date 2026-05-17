@@ -1,7 +1,7 @@
 CMakeFiles/motor_gui.dir/src/MotorWorker.cpp.o: \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/src/MotorWorker.cpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/src/MotorWorker.cpp \
  /usr/include/stdc-predef.h \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/src/MotorWorker.h \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/src/MotorWorker.h \
  /usr/include/x86_64-linux-gnu/qt5/QtCore/QObject \
  /usr/include/x86_64-linux-gnu/qt5/QtCore/qobject.h \
  /usr/include/x86_64-linux-gnu/qt5/QtCore/qobjectdefs.h \
@@ -289,10 +289,10 @@ CMakeFiles/motor_gui.dir/src/MotorWorker.cpp.o: \
  /usr/include/x86_64-linux-gnu/qt5/QtCore/qtimer.h \
  /usr/include/x86_64-linux-gnu/qt5/QtCore/qbasictimer.h \
  /usr/include/x86_64-linux-gnu/qt5/QtCore/qobject.h \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/dji_motor.hpp \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/actuator.hpp \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/controller.hpp \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/can.hpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/dji_motor.hpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/actuator.hpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/controller.hpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/can.hpp \
  /usr/include/linux/can.h /usr/include/linux/types.h \
  /usr/include/x86_64-linux-gnu/asm/types.h \
  /usr/include/asm-generic/types.h /usr/include/asm-generic/int-ll64.h \
@@ -321,7 +321,7 @@ CMakeFiles/motor_gui.dir/src/MotorWorker.cpp.o: \
  /usr/include/asm-generic/ioctl.h \
  /usr/include/x86_64-linux-gnu/bits/ioctl-types.h \
  /usr/include/x86_64-linux-gnu/sys/ttydefaults.h \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/callback.hpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/callback.hpp \
  /usr/include/c++/13/cmath /usr/include/math.h \
  /usr/include/x86_64-linux-gnu/bits/math-vector.h \
  /usr/include/x86_64-linux-gnu/bits/libm-simd-decl-stubs.h \
@@ -344,9 +344,9 @@ CMakeFiles/motor_gui.dir/src/MotorWorker.cpp.o: \
  /usr/include/c++/13/tr1/poly_hermite.tcc \
  /usr/include/c++/13/tr1/poly_laguerre.tcc \
  /usr/include/c++/13/tr1/riemann_zeta.tcc \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/pid.hpp \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/io.hpp \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/user_lib.hpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/pid.hpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/io.hpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/user_lib.hpp \
  /usr/include/c++/13/thread /usr/include/c++/13/stop_token \
  /usr/include/c++/13/bits/std_thread.h /usr/include/c++/13/semaphore \
  /usr/include/c++/13/bits/semaphore_base.h \
@@ -354,7 +354,7 @@ CMakeFiles/motor_gui.dir/src/MotorWorker.cpp.o: \
  /usr/include/c++/13/bits/this_thread_sleep.h \
  /usr/include/x86_64-linux-gnu/sys/time.h /usr/include/semaphore.h \
  /usr/include/x86_64-linux-gnu/bits/semaphore.h \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/config.hpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/config.hpp \
  /usr/include/x86_64-linux-gnu/qt5/QtCore/QDebug \
  /usr/include/x86_64-linux-gnu/qt5/QtCore/qdebug.h \
  /usr/include/x86_64-linux-gnu/qt5/QtCore/qhash.h \

@@ -1,0 +1,3 @@
+/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/demo/CMakeFiles/Manager.dir
+/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/demo/CMakeFiles/edit_cache.dir
+/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/demo/CMakeFiles/rebuild_cache.dir

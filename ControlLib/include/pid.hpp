@@ -49,6 +49,7 @@ namespace Pid
         explicit PidRad(const PidConfig &config, const float &ref) : PidConfig(config), ref(ref) {};
         ~PidRad() override = default;
         void set(float set) override;
+        void clean();
 
     public:
         float Pout = 0.f;

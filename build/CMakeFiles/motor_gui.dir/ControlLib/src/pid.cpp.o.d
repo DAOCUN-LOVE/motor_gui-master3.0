@@ -1,8 +1,8 @@
 CMakeFiles/motor_gui.dir/ControlLib/src/pid.cpp.o: \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/src/pid.cpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/pid.cpp \
  /usr/include/stdc-predef.h \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/pid.hpp \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/controller.hpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/pid.hpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/controller.hpp \
  /usr/include/c++/13/vector /usr/include/c++/13/bits/requires_hosted.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/os_defines.h \
@@ -64,7 +64,7 @@ CMakeFiles/motor_gui.dir/ControlLib/src/pid.cpp.o: \
  /usr/include/c++/13/bits/allocated_ptr.h \
  /usr/include/c++/13/ext/aligned_buffer.h \
  /usr/include/c++/13/bits/list.tcc \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/user_lib.hpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/user_lib.hpp \
  /usr/include/c++/13/cstdint \
  /usr/lib/gcc/x86_64-linux-gnu/13/include/stdint.h /usr/include/stdint.h \
  /usr/include/x86_64-linux-gnu/bits/libc-header-start.h \

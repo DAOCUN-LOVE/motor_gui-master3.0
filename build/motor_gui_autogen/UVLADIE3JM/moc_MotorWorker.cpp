@@ -22,8 +22,8 @@ QT_BEGIN_MOC_NAMESPACE
 QT_WARNING_PUSH
 QT_WARNING_DISABLE_DEPRECATED
 struct qt_meta_stringdata_MotorWorker_t {
-    QByteArrayData data[19];
-    char stringdata0[182];
+    QByteArrayData data[23];
+    char stringdata0[235];
 };
 #define QT_MOC_LITERAL(idx, ofs, len) \
     Q_STATIC_BYTE_ARRAY_DATA_HEADER_INITIALIZER_WITH_OFFSET(len, \
@@ -37,27 +37,33 @@ QT_MOC_LITERAL(1, 12, 11), // "dataUpdated"
 QT_MOC_LITERAL(2, 24, 0), // ""
 QT_MOC_LITERAL(3, 25, 3), // "rpm"
 QT_MOC_LITERAL(4, 29, 7), // "current"
-QT_MOC_LITERAL(5, 37, 10), // "target_rpm"
-QT_MOC_LITERAL(6, 48, 23), // "output_angular_velocity"
-QT_MOC_LITERAL(7, 72, 22), // "output_linear_velocity"
-QT_MOC_LITERAL(8, 95, 13), // "statusMessage"
-QT_MOC_LITERAL(9, 109, 3), // "msg"
-QT_MOC_LITERAL(10, 113, 8), // "finished"
-QT_MOC_LITERAL(11, 122, 5), // "start"
-QT_MOC_LITERAL(12, 128, 4), // "stop"
-QT_MOC_LITERAL(13, 133, 12), // "setTargetRpm"
-QT_MOC_LITERAL(14, 146, 12), // "setPidParams"
-QT_MOC_LITERAL(15, 159, 2), // "kp"
-QT_MOC_LITERAL(16, 162, 2), // "ki"
-QT_MOC_LITERAL(17, 165, 2), // "kd"
-QT_MOC_LITERAL(18, 168, 13) // "onControlTick"
+QT_MOC_LITERAL(5, 37, 6), // "target"
+QT_MOC_LITERAL(6, 44, 23), // "output_angular_velocity"
+QT_MOC_LITERAL(7, 68, 22), // "output_linear_velocity"
+QT_MOC_LITERAL(8, 91, 13), // "statusMessage"
+QT_MOC_LITERAL(9, 105, 3), // "msg"
+QT_MOC_LITERAL(10, 109, 8), // "finished"
+QT_MOC_LITERAL(11, 118, 5), // "start"
+QT_MOC_LITERAL(12, 124, 4), // "stop"
+QT_MOC_LITERAL(13, 129, 17), // "setTargetPosition"
+QT_MOC_LITERAL(14, 147, 8), // "position"
+QT_MOC_LITERAL(15, 156, 11), // "setMaxSpeed"
+QT_MOC_LITERAL(16, 168, 9), // "max_speed"
+QT_MOC_LITERAL(17, 178, 12), // "setPidParams"
+QT_MOC_LITERAL(18, 191, 2), // "kp"
+QT_MOC_LITERAL(19, 194, 2), // "ki"
+QT_MOC_LITERAL(20, 197, 2), // "kd"
+QT_MOC_LITERAL(21, 200, 20), // "setPositionPidParams"
+QT_MOC_LITERAL(22, 221, 13) // "onControlTick"
 
     },
     "MotorWorker\0dataUpdated\0\0rpm\0current\0"
-    "target_rpm\0output_angular_velocity\0"
+    "target\0output_angular_velocity\0"
     "output_linear_velocity\0statusMessage\0"
-    "msg\0finished\0start\0stop\0setTargetRpm\0"
-    "setPidParams\0kp\0ki\0kd\0onControlTick"
+    "msg\0finished\0start\0stop\0setTargetPosition\0"
+    "position\0setMaxSpeed\0max_speed\0"
+    "setPidParams\0kp\0ki\0kd\0setPositionPidParams\0"
+    "onControlTick"
 };
 #undef QT_MOC_LITERAL
 
@@ -67,7 +73,7 @@ static const uint qt_meta_data_MotorWorker[] = {
        8,       // revision
        0,       // classname
        0,    0, // classinfo
-       8,   14, // methods
+      10,   14, // methods
        0,    0, // properties
        0,    0, // enums/sets
        0,    0, // constructors
@@ -75,16 +81,18 @@ static const uint qt_meta_data_MotorWorker[] = {
        3,       // signalCount
 
  // signals: name, argc, parameters, tag, flags
-       1,    5,   54,    2, 0x06 /* Public */,
-       8,    1,   65,    2, 0x06 /* Public */,
-      10,    0,   68,    2, 0x06 /* Public */,
+       1,    5,   64,    2, 0x06 /* Public */,
+       8,    1,   75,    2, 0x06 /* Public */,
+      10,    0,   78,    2, 0x06 /* Public */,
 
  // slots: name, argc, parameters, tag, flags
-      11,    0,   69,    2, 0x0a /* Public */,
-      12,    0,   70,    2, 0x0a /* Public */,
-      13,    1,   71,    2, 0x0a /* Public */,
-      14,    3,   74,    2, 0x0a /* Public */,
-      18,    0,   81,    2, 0x08 /* Private */,
+      11,    0,   79,    2, 0x0a /* Public */,
+      12,    0,   80,    2, 0x0a /* Public */,
+      13,    1,   81,    2, 0x0a /* Public */,
+      15,    1,   84,    2, 0x0a /* Public */,
+      17,    3,   87,    2, 0x0a /* Public */,
+      21,    3,   94,    2, 0x0a /* Public */,
+      22,    0,  101,    2, 0x08 /* Private */,
 
  // signals: parameters
     QMetaType::Void, QMetaType::Float, QMetaType::Float, QMetaType::Float, QMetaType::Float, QMetaType::Float,    3,    4,    5,    6,    7,
@@ -94,8 +102,10 @@ static const uint qt_meta_data_MotorWorker[] = {
  // slots: parameters
     QMetaType::Void,
     QMetaType::Void,
-    QMetaType::Void, QMetaType::Float,    3,
-    QMetaType::Void, QMetaType::Float, QMetaType::Float, QMetaType::Float,   15,   16,   17,
+    QMetaType::Void, QMetaType::Float,   14,
+    QMetaType::Void, QMetaType::Float,   16,
+    QMetaType::Void, QMetaType::Float, QMetaType::Float, QMetaType::Float,   18,   19,   20,
+    QMetaType::Void, QMetaType::Float, QMetaType::Float, QMetaType::Float,   18,   19,   20,
     QMetaType::Void,
 
        0        // eod
@@ -112,9 +122,11 @@ void MotorWorker::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id,
         case 2: _t->finished(); break;
         case 3: _t->start(); break;
         case 4: _t->stop(); break;
-        case 5: _t->setTargetRpm((*reinterpret_cast< float(*)>(_a[1]))); break;
-        case 6: _t->setPidParams((*reinterpret_cast< float(*)>(_a[1])),(*reinterpret_cast< float(*)>(_a[2])),(*reinterpret_cast< float(*)>(_a[3]))); break;
-        case 7: _t->onControlTick(); break;
+        case 5: _t->setTargetPosition((*reinterpret_cast< float(*)>(_a[1]))); break;
+        case 6: _t->setMaxSpeed((*reinterpret_cast< float(*)>(_a[1]))); break;
+        case 7: _t->setPidParams((*reinterpret_cast< float(*)>(_a[1])),(*reinterpret_cast< float(*)>(_a[2])),(*reinterpret_cast< float(*)>(_a[3]))); break;
+        case 8: _t->setPositionPidParams((*reinterpret_cast< float(*)>(_a[1])),(*reinterpret_cast< float(*)>(_a[2])),(*reinterpret_cast< float(*)>(_a[3]))); break;
+        case 9: _t->onControlTick(); break;
         default: ;
         }
     } else if (_c == QMetaObject::IndexOfMethod) {
@@ -172,13 +184,13 @@ int MotorWorker::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 8)
+        if (_id < 10)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 8;
+        _id -= 10;
     } else if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 8)
+        if (_id < 10)
             *reinterpret_cast<int*>(_a[0]) = -1;
-        _id -= 8;
+        _id -= 10;
     }
     return _id;
 }

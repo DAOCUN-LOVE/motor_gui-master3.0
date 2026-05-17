@@ -1,7 +1,7 @@
 CMakeFiles/motor_gui.dir/ControlLib/src/user_lib.cpp.o: \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/src/user_lib.cpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/user_lib.cpp \
  /usr/include/stdc-predef.h \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/user_lib.hpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/user_lib.hpp \
  /usr/include/c++/13/cstdint \
  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/os_defines.h \

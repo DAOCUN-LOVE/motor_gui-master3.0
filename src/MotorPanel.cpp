@@ -6,6 +6,8 @@
 #include <QGroupBox>
 #include <QtCharts>
 #include <QDebug>
+#include <QRadioButton>
+#include <QButtonGroup>
 
 using namespace QtCharts;
 
@@ -43,6 +45,7 @@ void MotorPanel::setupUI()
 
     QHBoxLayout *titleLayout = new QHBoxLayout();
     titleLayout->addWidget(new QLabel(QString("电机 ID: %1").arg(m_motorId)));
+
     titleLayout->addStretch();
     QPushButton *closeBtn = new QPushButton("删除电机");
     connect(closeBtn, &QPushButton::clicked, this, [this](){ emit removeRequested(m_motorId); });
@@ -50,10 +53,10 @@ void MotorPanel::setupUI()
     mainLayout->addLayout(titleLayout);
 
     m_rpmSeries = new QLineSeries();
-    m_rpmSeries->setName("角速度 (rad/s)");
+    m_rpmSeries->setName("实际位置 (rad)");
     m_rpmSeries->setColor(Qt::red);
     m_targetSeries = new QLineSeries();
-    m_targetSeries->setName("目标角速度 (rad/s)");
+    m_targetSeries->setName("目标位置 (rad)");
     m_targetSeries->setColor(Qt::darkGreen);
     m_currentSeries = new QLineSeries();
     m_currentSeries->setName("电流 (mA)");
@@ -114,27 +117,46 @@ void MotorPanel::setupUI()
 
     QHBoxLayout *ctrlLayout = new QHBoxLayout();
 
-    QGroupBox *pidGroup = new QGroupBox("PID 参数");
-    QFormLayout *pidForm = new QFormLayout();
+    QGroupBox *speedPidGroup = new QGroupBox("速度环 PID");
+    QFormLayout *speedPidForm = new QFormLayout();
     m_kpEdit = new QLineEdit("500");
     m_kiEdit = new QLineEdit("100");
     m_kdEdit = new QLineEdit("0.2");
-    pidForm->addRow("Kp:", m_kpEdit);
-    pidForm->addRow("Ki:", m_kiEdit);
-    pidForm->addRow("Kd:", m_kdEdit);
-    QPushButton *applyPidBtn = new QPushButton("应用");
-    connect(applyPidBtn, &QPushButton::clicked, this, &MotorPanel::onApplyPidClicked);
-    pidForm->addRow(applyPidBtn);
-    pidGroup->setLayout(pidForm);
-    ctrlLayout->addWidget(pidGroup);
+    speedPidForm->addRow("Kp:", m_kpEdit);
+    speedPidForm->addRow("Ki:", m_kiEdit);
+    speedPidForm->addRow("Kd:", m_kdEdit);
+    QPushButton *applySpeedPidBtn = new QPushButton("应用");
+    connect(applySpeedPidBtn, &QPushButton::clicked, this, &MotorPanel::onApplyPidClicked);
+    speedPidForm->addRow(applySpeedPidBtn);
+    speedPidGroup->setLayout(speedPidForm);
+    ctrlLayout->addWidget(speedPidGroup);
 
-    QGroupBox *targetGroup = new QGroupBox("目标角速度");
+    QGroupBox *positionPidGroup = new QGroupBox("位置环 PID");
+    QFormLayout *positionPidForm = new QFormLayout();
+    m_posKpEdit = new QLineEdit("7");
+    m_posKiEdit = new QLineEdit("0.01");
+    m_posKdEdit = new QLineEdit("0.0");
+    positionPidForm->addRow("Kp:", m_posKpEdit);
+    positionPidForm->addRow("Ki:", m_posKiEdit);
+    positionPidForm->addRow("Kd:", m_posKdEdit);
+    QPushButton *applyPositionPidBtn = new QPushButton("应用");
+    connect(applyPositionPidBtn, &QPushButton::clicked, this, &MotorPanel::onApplyPositionPidClicked);
+    positionPidForm->addRow(applyPositionPidBtn);
+    positionPidGroup->setLayout(positionPidForm);
+    ctrlLayout->addWidget(positionPidGroup);
+
+    QGroupBox *targetGroup = new QGroupBox("位置控制设置");
     QFormLayout *targetForm = new QFormLayout();
-    m_targetRpmEdit = new QLineEdit("0.5");
-    targetForm->addRow("rad/s:", m_targetRpmEdit);
-    QPushButton *setTargetBtn = new QPushButton("设置");
-    connect(setTargetBtn, &QPushButton::clicked, this, &MotorPanel::onSetTargetClicked);
-    targetForm->addRow(setTargetBtn);
+    m_targetPositionEdit = new QLineEdit("0.0");
+    targetForm->addRow("目标位置 (rad):", m_targetPositionEdit);
+    m_maxSpeedEdit = new QLineEdit("3.0");
+    targetForm->addRow("最大速度 (rad/s):", m_maxSpeedEdit);
+    QPushButton *setPositionBtn = new QPushButton("设置位置");
+    connect(setPositionBtn, &QPushButton::clicked, this, &MotorPanel::onSetPositionTargetClicked);
+    QPushButton *setMaxSpeedBtn = new QPushButton("设置最大速度");
+    connect(setMaxSpeedBtn, &QPushButton::clicked, this, &MotorPanel::onSetMaxSpeedClicked);
+    targetForm->addRow(setPositionBtn);
+    targetForm->addRow(setMaxSpeedBtn);
     targetGroup->setLayout(targetForm);
     ctrlLayout->addWidget(targetGroup);
 
@@ -165,7 +187,6 @@ void MotorPanel::setupUI()
         }
     });
     m_uiRefreshTimer->start();
-
     updateSeriesVisibility();
 }
 
@@ -175,14 +196,14 @@ void MotorPanel::startMotor()
         QMetaObject::invokeMethod(m_worker, "start", Qt::QueuedConnection);
         m_startBtn->setEnabled(false);
         m_stopBtn->setEnabled(true);
-        m_logWidget->append("正在启动电机控制...");
+        m_logWidget->append("正在启动电机控制... (位置模式)");
     }
 }
 
 void MotorPanel::stopMotor()
 {
     if (m_worker && m_workerThread && m_workerThread->isRunning()) {
-        QMetaObject::invokeMethod(m_worker, "stop", Qt::QueuedConnection);
+        QMetaObject::invokeMethod(m_worker, "stop", Qt::BlockingQueuedConnection);
         m_startBtn->setEnabled(true);
         m_stopBtn->setEnabled(false);
         m_logWidget->append("已发送停止请求");
@@ -203,20 +224,48 @@ void MotorPanel::onApplyPidClicked()
         QMetaObject::invokeMethod(m_worker, "setPidParams", Qt::QueuedConnection,
                                   Q_ARG(float, kp), Q_ARG(float, ki), Q_ARG(float, kd));
     } else {
-        m_logWidget->append("错误: PID 参数必须是数字");
+        m_logWidget->append("错误: 速度环 PID 参数必须是数字");
     }
 }
 
-void MotorPanel::onSetTargetClicked()
+void MotorPanel::onApplyPositionPidClicked()
+{
+    if (!m_worker) return;
+    bool ok1, ok2, ok3;
+    float kp = m_posKpEdit->text().toFloat(&ok1);
+    float ki = m_posKiEdit->text().toFloat(&ok2);
+    float kd = m_posKdEdit->text().toFloat(&ok3);
+    if (ok1 && ok2 && ok3) {
+        QMetaObject::invokeMethod(m_worker, "setPositionPidParams", Qt::QueuedConnection,
+                                  Q_ARG(float, kp), Q_ARG(float, ki), Q_ARG(float, kd));
+    } else {
+        m_logWidget->append("错误: 位置环 PID 参数必须是数字");
+    }
+}
+
+void MotorPanel::onSetPositionTargetClicked()
 {
     if (!m_worker) return;
     bool ok;
-    float rpm = m_targetRpmEdit->text().toFloat(&ok);
+    float position = m_targetPositionEdit->text().toFloat(&ok);
     if (ok) {
-        QMetaObject::invokeMethod(m_worker, "setTargetRpm", Qt::QueuedConnection,
-                                  Q_ARG(float, rpm));
+        QMetaObject::invokeMethod(m_worker, "setTargetPosition", Qt::QueuedConnection,
+                                  Q_ARG(float, position));
     } else {
-        m_logWidget->append("错误: 目标转速必须是数字");
+        m_logWidget->append("错误: 目标位置必须是数字");
+    }
+}
+
+void MotorPanel::onSetMaxSpeedClicked()
+{
+    if (!m_worker) return;
+    bool ok;
+    float max_speed = m_maxSpeedEdit->text().toFloat(&ok);
+    if (ok) {
+        QMetaObject::invokeMethod(m_worker, "setMaxSpeed", Qt::QueuedConnection,
+                                  Q_ARG(float, max_speed));
+    } else {
+        m_logWidget->append("错误: 最大速度必须是数字");
     }
 }
 
@@ -258,8 +307,10 @@ void MotorPanel::onUiRefreshTick()
 
     if (++m_logCount >= 50) {
         m_logCount = 0;
-        m_logWidget->append(QString("目标: %1 rad/s, 实际: %2 rad/s, 电流: %3 mA")
-                            .arg(m_latestTarget).arg(m_latestRpm).arg(m_latestCurrent));
+        m_logWidget->append(QString("位置目标: %1 rad, 实际: %2 rad, 电流: %3 mA")
+                            .arg(m_latestTarget)
+                            .arg(m_latestRpm)
+                            .arg(m_latestCurrent));
         m_logWidget->verticalScrollBar()->setValue(m_logWidget->verticalScrollBar()->maximum());
     }
 }

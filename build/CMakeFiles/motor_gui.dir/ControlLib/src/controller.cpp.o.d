@@ -1,7 +1,7 @@
 CMakeFiles/motor_gui.dir/ControlLib/src/controller.cpp.o: \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/src/controller.cpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/controller.cpp \
  /usr/include/stdc-predef.h \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/controller.hpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/controller.hpp \
  /usr/include/c++/13/vector /usr/include/c++/13/bits/requires_hosted.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/os_defines.h \

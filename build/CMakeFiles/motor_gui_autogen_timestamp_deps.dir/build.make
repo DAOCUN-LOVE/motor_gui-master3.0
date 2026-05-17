@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/daocunbaoyue/桌面/motor_gui-master3.0
+CMAKE_SOURCE_DIR = "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)"
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/daocunbaoyue/桌面/motor_gui-master3.0/build
+CMAKE_BINARY_DIR = "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/build"
 
 # Utility rule file for motor_gui_autogen_timestamp_deps.
 
@@ -66,8 +66,8 @@ include CMakeFiles/motor_gui_autogen_timestamp_deps.dir/compiler_depend.make
 # Include the progress variables for this target.
 include CMakeFiles/motor_gui_autogen_timestamp_deps.dir/progress.make
 
-CMakeFiles/motor_gui_autogen_timestamp_deps: /usr/lib/x86_64-linux-gnu/libQt5Charts.so.5.15.13
 CMakeFiles/motor_gui_autogen_timestamp_deps: /usr/lib/x86_64-linux-gnu/libQt5Widgets.so.5.15.13
+CMakeFiles/motor_gui_autogen_timestamp_deps: /usr/lib/x86_64-linux-gnu/libQt5Charts.so.5.15.13
 CMakeFiles/motor_gui_autogen_timestamp_deps: /usr/lib/qt5/bin/moc
 
 motor_gui_autogen_timestamp_deps: CMakeFiles/motor_gui_autogen_timestamp_deps
@@ -83,6 +83,6 @@ CMakeFiles/motor_gui_autogen_timestamp_deps.dir/clean:
 .PHONY : CMakeFiles/motor_gui_autogen_timestamp_deps.dir/clean
 
 CMakeFiles/motor_gui_autogen_timestamp_deps.dir/depend:
-	cd /home/daocunbaoyue/桌面/motor_gui-master3.0/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/daocunbaoyue/桌面/motor_gui-master3.0 /home/daocunbaoyue/桌面/motor_gui-master3.0 /home/daocunbaoyue/桌面/motor_gui-master3.0/build /home/daocunbaoyue/桌面/motor_gui-master3.0/build /home/daocunbaoyue/桌面/motor_gui-master3.0/build/CMakeFiles/motor_gui_autogen_timestamp_deps.dir/DependInfo.cmake "--color=$(COLOR)"
+	cd "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/build" && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)" "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)" "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/build" "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/build" "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/build/CMakeFiles/motor_gui_autogen_timestamp_deps.dir/DependInfo.cmake" "--color=$(COLOR)"
 .PHONY : CMakeFiles/motor_gui_autogen_timestamp_deps.dir/depend
 

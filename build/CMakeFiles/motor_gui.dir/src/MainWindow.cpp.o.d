@@ -1,7 +1,7 @@
 CMakeFiles/motor_gui.dir/src/MainWindow.cpp.o: \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/src/MainWindow.cpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/src/MainWindow.cpp \
  /usr/include/stdc-predef.h \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/src/MainWindow.h \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/src/MainWindow.h \
  /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QMainWindow \
  /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmainwindow.h \
  /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtwidgetsglobal.h \
@@ -334,7 +334,7 @@ CMakeFiles/motor_gui.dir/src/MainWindow.cpp.o: \
  /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtabwidget.h \
  /usr/include/x86_64-linux-gnu/qt5/QtCore/QMap \
  /usr/include/x86_64-linux-gnu/qt5/QtCore/qmap.h \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/src/MotorPanel.h \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/src/MotorPanel.h \
  /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QWidget \
  /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qwidget.h \
  /usr/include/x86_64-linux-gnu/qt5/QtCore/QThread \
@@ -1045,12 +1045,12 @@ CMakeFiles/motor_gui.dir/src/MainWindow.cpp.o: \
  /usr/include/x86_64-linux-gnu/qt5/QtCharts/qvxymodelmapper.h \
  /usr/include/x86_64-linux-gnu/qt5/QtCharts/qxylegendmarker.h \
  /usr/include/x86_64-linux-gnu/qt5/QtCharts/qtchartsversion.h \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/src/MotorWorker.h \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/src/MotorWorker.h \
  /usr/include/x86_64-linux-gnu/qt5/QtCore/QObject \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/dji_motor.hpp \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/actuator.hpp \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/controller.hpp \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/can.hpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/dji_motor.hpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/actuator.hpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/controller.hpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/can.hpp \
  /usr/include/linux/can.h /usr/include/linux/types.h \
  /usr/include/x86_64-linux-gnu/asm/types.h \
  /usr/include/asm-generic/types.h /usr/include/asm-generic/int-ll64.h \
@@ -1079,10 +1079,10 @@ CMakeFiles/motor_gui.dir/src/MainWindow.cpp.o: \
  /usr/include/asm-generic/ioctl.h \
  /usr/include/x86_64-linux-gnu/bits/ioctl-types.h \
  /usr/include/x86_64-linux-gnu/sys/ttydefaults.h \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/callback.hpp \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/pid.hpp \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/io.hpp \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/user_lib.hpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/callback.hpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/pid.hpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/io.hpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/user_lib.hpp \
  /usr/include/c++/13/thread \
  /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QMenuBar \
  /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QToolBar \

@@ -1,14 +1,14 @@
-/home/daocunbaoyue/桌面/motor_gui-master3.0/build/motor_gui_autogen/UVLADIE3JM/moc_MotorPanel.cpp: /home/daocunbaoyue/桌面/motor_gui-master3.0/src/MotorPanel.h \
-  /home/daocunbaoyue/桌面/motor_gui-master3.0/build/motor_gui_autogen/moc_predefs.h \
-  /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/actuator.hpp \
-  /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/callback.hpp \
-  /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/can.hpp \
-  /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/controller.hpp \
-  /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/dji_motor.hpp \
-  /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/io.hpp \
-  /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/pid.hpp \
-  /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/user_lib.hpp \
-  /home/daocunbaoyue/桌面/motor_gui-master3.0/src/MotorWorker.h \
+/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/build/motor_gui_autogen/UVLADIE3JM/moc_MotorPanel.cpp: /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/src/MotorPanel.h \
+  /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/build/motor_gui_autogen/moc_predefs.h \
+  /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/actuator.hpp \
+  /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/callback.hpp \
+  /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/can.hpp \
+  /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/controller.hpp \
+  /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/dji_motor.hpp \
+  /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/io.hpp \
+  /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/pid.hpp \
+  /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/user_lib.hpp \
+  /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/src/MotorWorker.h \
   /usr/include/GL/gl.h \
   /usr/include/asm-generic/bitsperlong.h \
   /usr/include/asm-generic/errno-base.h \

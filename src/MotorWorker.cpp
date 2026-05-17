@@ -25,17 +25,34 @@ void MotorWorker::cleanup()
         delete m_motor;
         m_motor = nullptr;
     }
-    if (m_pid) {
-        delete m_pid;
-        m_pid = nullptr;
+    if (m_speedPid) {
+        delete m_speedPid;
+        m_speedPid = nullptr;
     }
+    if (m_positionPid) {
+        delete m_positionPid;
+        m_positionPid = nullptr;
+    }
+}
+
+void MotorWorker::initPositionMode()
+{
+    if (!m_motor) return;
+
+    m_feedback_position = 0.0f;
+    m_feedback_rad = 0.0f;
+
+    m_positionPid = new Pid::PidRad(M6020_POSITION_PID_CONFIG, m_feedback_position);
+    m_speedPid = new Pid::PidPosition(M6020_SPEED_PID_CONFIG, m_feedback_rad);
+
+    m_motor->setCtrl(*m_speedPid);
+    emit statusMessage("位置模式级联控制器已初始化");
 }
 
 void MotorWorker::start()
 {
     if (m_running) return;
 
-    // 全局初始化CAN和电机管理器（仅一次）
     std::call_once(can_init_flag, []() {
         try {
             IO::io<CAN>.insert("can0");
@@ -47,22 +64,15 @@ void MotorWorker::start()
         qDebug() << "DJIMotorManager started";
     });
 
-    // 如果之前已经创建过电机和PID，先清理再重新创建
-    if (m_motor || m_pid) {
+    if (m_motor) {
         cleanup();
     }
 
-    // 创建电机对象
     m_motor = new Hardware::DJIMotor(6020, "can0", m_motorId);
-    m_motor->enable();   // 实际上会调用 DJIMotorManager::register_motor
+    m_motor->enable();
     emit statusMessage(QString("电机 ID %1 已使能").arg(m_motorId));
 
-    // 创建PID控制器
-    // 使用角速度（rad/s）作为反馈，与demo2保持一致
-    m_feedback_rad = 0.0f;
-    m_pid = new Pid::PidPosition(M6020_SPEED_PID_CONFIG, m_feedback_rad);
-    m_motor->setCtrl(*m_pid);
-    emit statusMessage("PID 控制器已绑定");
+    initPositionMode();
 
     m_running = true;
     m_debugTickCount = 0;
@@ -87,26 +97,41 @@ void MotorWorker::stop()
     emit finished();
 }
 
-void MotorWorker::setTargetRpm(float rpm)
+void MotorWorker::setTargetPosition(float position)
 {
-    m_target_rad = rpm;
-    emit statusMessage(QString("目标角速度已设置为 %1 rad/s").arg(rpm));
+    m_target_position = position;
+    emit statusMessage(QString("目标位置已设置为 %1 rad").arg(position));
+}
+
+void MotorWorker::setMaxSpeed(float max_speed)
+{
+    m_max_speed = max_speed;
+    emit statusMessage(QString("最大速度限制已设置为 %1 rad/s").arg(max_speed));
 }
 
 void MotorWorker::setPidParams(float kp, float ki, float kd)
 {
-    if (m_pid) {
-        m_pid->kp = kp;
-        m_pid->ki = ki;
-        m_pid->kd = kd;
-        m_pid->clean();
-        if (m_motor) {
-            // setCtrl stores a copy in ControllerList, so rebind after updating gains.
-            m_motor->setCtrl(*m_pid);
-        }
-        emit statusMessage(QString("PID 参数已更新: Kp=%1, Ki=%2, Kd=%3").arg(kp).arg(ki).arg(kd));
+    if (m_speedPid) {
+        m_speedPid->kp = kp;
+        m_speedPid->ki = ki;
+        m_speedPid->kd = kd;
+        m_speedPid->clean();
+        emit statusMessage(QString("速度环 PID 已更新: Kp=%1, Ki=%2, Kd=%3").arg(kp).arg(ki).arg(kd));
     } else {
-        emit statusMessage("PID 未初始化，无法更新参数");
+        emit statusMessage("速度环 PID 未初始化");
+    }
+}
+
+void MotorWorker::setPositionPidParams(float kp, float ki, float kd)
+{
+    if (m_positionPid) {
+        m_positionPid->kp = kp;
+        m_positionPid->ki = ki;
+        m_positionPid->kd = kd;
+        m_positionPid->clean();
+        emit statusMessage(QString("位置环 PID 已更新: Kp=%1, Ki=%2, Kd=%3").arg(kp).arg(ki).arg(kd));
+    } else {
+        emit statusMessage("位置环 PID 未初始化");
     }
 }
 
@@ -116,27 +141,32 @@ void MotorWorker::onControlTick()
         return;
     }
 
-    // Refresh feedback first; PID reads this value by reference.
-    // 使用角速度（rad/s）作为反馈
-    m_feedback_rad = m_motor->data_.output_angular_velocity;
+    m_feedback_position = m_motor->data_.rotor_angle;
+    m_feedback_rad = m_motor->data_.rotor_angular_velocity;
 
-    // 目标角速度直接使用rad/s
-    m_motor->set(m_target_rad);
+    if (m_positionPid && m_speedPid) {
+        m_positionPid->set(m_target_position);
+        float speed_target = m_positionPid->out;
+        // 应用速度限制
+        if (speed_target > m_max_speed) speed_target = m_max_speed;
+        if (speed_target < -m_max_speed) speed_target = -m_max_speed;
+        m_speedPid->set(speed_target);
+        float current_cmd = m_speedPid->out;
+        m_motor->set(current_cmd);
 
-    float rpm = m_motor->motor_measure_.speed_rpm;
-    float current = m_motor->motor_measure_.given_current;
-    float output_angular_velocity = m_motor->data_.output_angular_velocity;
-    float output_linear_velocity = m_motor->data_.output_linear_velocity;
+        float current = m_motor->motor_measure_.given_current;
+        float output_angular_velocity = m_motor->data_.output_angular_velocity;
+        float output_linear_velocity = m_motor->data_.output_linear_velocity;
 
-    if (++m_debugTickCount >= 200) {
-        m_debugTickCount = 0;
-        emit statusMessage(QString("调试: target=%1 rad/s, feedback=%2 rad/s, command=%3, current=%4 mA")
-                               .arg(m_target_rad)
-                               .arg(output_angular_velocity)
-                               .arg(m_motor->give_current)
-                               .arg(current));
+        if (++m_debugTickCount >= 200) {
+            m_debugTickCount = 0;
+            emit statusMessage(QString("位置模式: target=%1 rad, feedback=%2 rad, speed_cmd=%3 rad/s, current=%4 mA")
+                                   .arg(m_target_position)
+                                   .arg(m_feedback_position)
+                                   .arg(speed_target)
+                                   .arg(current));
+        }
+
+        emit dataUpdated(m_feedback_position, current, m_target_position, output_angular_velocity, output_linear_velocity);
     }
-
-    // 发送角速度（rad/s）而非RPM，保持单位一致
-    emit dataUpdated(output_angular_velocity, current, m_target_rad, output_angular_velocity, output_linear_velocity);
 }

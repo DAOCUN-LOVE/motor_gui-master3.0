@@ -1,0 +1,1 @@
+/usr/bin/c++ CMakeFiles/Manager.dir/src/can.cpp.o CMakeFiles/Manager.dir/src/controller.cpp.o CMakeFiles/Manager.dir/src/dji_motor.cpp.o CMakeFiles/Manager.dir/src/pid.cpp.o CMakeFiles/Manager.dir/src/user_lib.cpp.o CMakeFiles/Manager.dir/demo3.cpp.o -o Manager  "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/3rdparty/lib/libserial.a" 

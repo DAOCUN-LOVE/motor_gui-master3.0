@@ -1,7 +1,7 @@
 CMakeFiles/motor_gui.dir/motor_gui_autogen/mocs_compilation.cpp.o: \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/build/motor_gui_autogen/mocs_compilation.cpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/build/motor_gui_autogen/mocs_compilation.cpp \
  /usr/include/stdc-predef.h \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/build/motor_gui_autogen/UVLADIE3JM/moc_MainWindow.cpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/build/motor_gui_autogen/UVLADIE3JM/moc_MainWindow.cpp \
  /usr/include/c++/13/memory /usr/include/c++/13/bits/memoryfwd.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/c++config.h \
  /usr/include/x86_64-linux-gnu/c++/13/bits/os_defines.h \
@@ -196,7 +196,7 @@ CMakeFiles/motor_gui.dir/motor_gui_autogen/mocs_compilation.cpp.o: \
  /usr/include/c++/13/bits/ranges_algobase.h \
  /usr/include/c++/13/pstl/glue_memory_defs.h \
  /usr/include/c++/13/pstl/execution_defs.h \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/build/motor_gui_autogen/UVLADIE3JM/../../../src/MainWindow.h \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/build/motor_gui_autogen/UVLADIE3JM/../../../src/MainWindow.h \
  /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QMainWindow \
  /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qmainwindow.h \
  /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtwidgetsglobal.h \
@@ -331,7 +331,7 @@ CMakeFiles/motor_gui.dir/motor_gui_autogen/mocs_compilation.cpp.o: \
  /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qtabwidget.h \
  /usr/include/x86_64-linux-gnu/qt5/QtCore/QMap \
  /usr/include/x86_64-linux-gnu/qt5/QtCore/qmap.h \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/build/motor_gui_autogen/UVLADIE3JM/../../../src/MotorPanel.h \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/build/motor_gui_autogen/UVLADIE3JM/../../../src/MotorPanel.h \
  /usr/include/x86_64-linux-gnu/qt5/QtWidgets/QWidget \
  /usr/include/x86_64-linux-gnu/qt5/QtWidgets/qwidget.h \
  /usr/include/x86_64-linux-gnu/qt5/QtCore/QThread \
@@ -1042,12 +1042,12 @@ CMakeFiles/motor_gui.dir/motor_gui_autogen/mocs_compilation.cpp.o: \
  /usr/include/x86_64-linux-gnu/qt5/QtCharts/qvxymodelmapper.h \
  /usr/include/x86_64-linux-gnu/qt5/QtCharts/qxylegendmarker.h \
  /usr/include/x86_64-linux-gnu/qt5/QtCharts/qtchartsversion.h \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/build/motor_gui_autogen/UVLADIE3JM/../../../src/MotorWorker.h \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/build/motor_gui_autogen/UVLADIE3JM/../../../src/MotorWorker.h \
  /usr/include/x86_64-linux-gnu/qt5/QtCore/QObject \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/dji_motor.hpp \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/actuator.hpp \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/controller.hpp \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/can.hpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/dji_motor.hpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/actuator.hpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/controller.hpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/can.hpp \
  /usr/include/linux/can.h /usr/include/linux/types.h \
  /usr/include/x86_64-linux-gnu/asm/types.h \
  /usr/include/asm-generic/types.h /usr/include/asm-generic/int-ll64.h \
@@ -1076,12 +1076,12 @@ CMakeFiles/motor_gui.dir/motor_gui_autogen/mocs_compilation.cpp.o: \
  /usr/include/asm-generic/ioctl.h \
  /usr/include/x86_64-linux-gnu/bits/ioctl-types.h \
  /usr/include/x86_64-linux-gnu/sys/ttydefaults.h \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/callback.hpp \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/pid.hpp \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/io.hpp \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/ControlLib/include/user_lib.hpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/callback.hpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/pid.hpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/io.hpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/include/user_lib.hpp \
  /usr/include/c++/13/thread \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/build/motor_gui_autogen/UVLADIE3JM/moc_MotorPanel.cpp \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/build/motor_gui_autogen/UVLADIE3JM/../../../src/MotorPanel.h \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/build/motor_gui_autogen/UVLADIE3JM/moc_MotorWorker.cpp \
- /home/daocunbaoyue/桌面/motor_gui-master3.0/build/motor_gui_autogen/UVLADIE3JM/../../../src/MotorWorker.h
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/build/motor_gui_autogen/UVLADIE3JM/moc_MotorPanel.cpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/build/motor_gui_autogen/UVLADIE3JM/../../../src/MotorPanel.h \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/build/motor_gui_autogen/UVLADIE3JM/moc_MotorWorker.cpp \
+ /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/build/motor_gui_autogen/UVLADIE3JM/../../../src/MotorWorker.h
