@@ -45,7 +45,8 @@ void MotorWorker::initPositionMode()
     m_positionPid = new Pid::PidRad(M6020_POSITION_PID_CONFIG, m_feedback_position);
     m_speedPid = new Pid::PidPosition(M6020_SPEED_PID_CONFIG, m_feedback_rad);
 
-    m_motor->setCtrl(*m_speedPid);
+    // 组成级联控制器：位置环 >> 速度环（与 demo3 一致）
+    m_motor->setCtrl(*m_positionPid >> *m_speedPid);
     emit statusMessage("位置模式级联控制器已初始化");
 }
 
@@ -111,24 +112,28 @@ void MotorWorker::setMaxSpeed(float max_speed)
 
 void MotorWorker::setPidParams(float kp, float ki, float kd)
 {
-    if (m_speedPid) {
+
+    if (m_speedPid && m_positionPid) {
         m_speedPid->kp = kp;
         m_speedPid->ki = ki;
         m_speedPid->kd = kd;
         m_speedPid->clean();
+        // 重建级联使新参数生效（setCtrl 内部为拷贝）
+        m_motor->setCtrl(*m_positionPid >> *m_speedPid);
         emit statusMessage(QString("速度环 PID 已更新: Kp=%1, Ki=%2, Kd=%3").arg(kp).arg(ki).arg(kd));
     } else {
         emit statusMessage("速度环 PID 未初始化");
     }
 }
-
 void MotorWorker::setPositionPidParams(float kp, float ki, float kd)
 {
-    if (m_positionPid) {
+    if (m_positionPid && m_speedPid) {
         m_positionPid->kp = kp;
         m_positionPid->ki = ki;
         m_positionPid->kd = kd;
         m_positionPid->clean();
+        // 重建级联使新参数生效（setCtrl 内部为拷贝）
+        m_motor->setCtrl(*m_positionPid >> *m_speedPid);
         emit statusMessage(QString("位置环 PID 已更新: Kp=%1, Ki=%2, Kd=%3").arg(kp).arg(ki).arg(kd));
     } else {
         emit statusMessage("位置环 PID 未初始化");
@@ -141,32 +146,25 @@ void MotorWorker::onControlTick()
         return;
     }
 
+    // 更新反馈值（PID 的 ref 绑定到这里，每次 tick 自动反映电机实际状态）
     m_feedback_position = m_motor->data_.rotor_angle;
     m_feedback_rad = m_motor->data_.rotor_angular_velocity;
 
-    if (m_positionPid && m_speedPid) {
-        m_positionPid->set(m_target_position);
-        float speed_target = m_positionPid->out;
-        // 应用速度限制
-        if (speed_target > m_max_speed) speed_target = m_max_speed;
-        if (speed_target < -m_max_speed) speed_target = -m_max_speed;
-        m_speedPid->set(speed_target);
-        float current_cmd = m_speedPid->out;
-        m_motor->set(current_cmd);
+    // 直接调用 motor.set()，级联控制器自动处理：
+    // 目标位置 → 位置环(PidRad) → 速度环(PidPosition) → 电流输出
+    m_motor->set(m_target_position);
 
-        float current = m_motor->motor_measure_.given_current;
-        float output_angular_velocity = m_motor->data_.output_angular_velocity;
-        float output_linear_velocity = m_motor->data_.output_linear_velocity;
+    float current = m_motor->motor_measure_.given_current;
+    float output_angular_velocity = m_motor->data_.output_angular_velocity;
+    float output_linear_velocity = m_motor->data_.output_linear_velocity;
 
-        if (++m_debugTickCount >= 200) {
-            m_debugTickCount = 0;
-            emit statusMessage(QString("位置模式: target=%1 rad, feedback=%2 rad, speed_cmd=%3 rad/s, current=%4 mA")
-                                   .arg(m_target_position)
-                                   .arg(m_feedback_position)
-                                   .arg(speed_target)
-                                   .arg(current));
-        }
-
-        emit dataUpdated(m_feedback_position, current, m_target_position, output_angular_velocity, output_linear_velocity);
+    if (++m_debugTickCount >= 200) {
+        m_debugTickCount = 0;
+        emit statusMessage(QString("位置模式: target=%1 rad, feedback=%2 rad, current=%3 mA")
+                               .arg(m_target_position)
+                               .arg(m_feedback_position)
+                               .arg(current));
     }
+
+    emit dataUpdated(m_feedback_position, current, m_target_position, output_angular_velocity, output_linear_velocity);
 }

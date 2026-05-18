@@ -79,141 +79,141 @@ CMakeFiles/motor_gui.dir/motor_gui_autogen/mocs_compilation.cpp.o: CMakeFiles/mo
 CMakeFiles/motor_gui.dir/motor_gui_autogen/mocs_compilation.cpp.o: motor_gui_autogen/mocs_compilation.cpp
 CMakeFiles/motor_gui.dir/motor_gui_autogen/mocs_compilation.cpp.o: CMakeFiles/motor_gui.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/motor_gui.dir/motor_gui_autogen/mocs_compilation.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/motor_gui.dir/motor_gui_autogen/mocs_compilation.cpp.o -MF CMakeFiles/motor_gui.dir/motor_gui_autogen/mocs_compilation.cpp.o.d -o CMakeFiles/motor_gui.dir/motor_gui_autogen/mocs_compilation.cpp.o -c "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/build/motor_gui_autogen/mocs_compilation.cpp"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/motor_gui.dir/motor_gui_autogen/mocs_compilation.cpp.o -MF CMakeFiles/motor_gui.dir/motor_gui_autogen/mocs_compilation.cpp.o.d -o CMakeFiles/motor_gui.dir/motor_gui_autogen/mocs_compilation.cpp.o -c "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/build/motor_gui_autogen/mocs_compilation.cpp"
 
 CMakeFiles/motor_gui.dir/motor_gui_autogen/mocs_compilation.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/motor_gui.dir/motor_gui_autogen/mocs_compilation.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/build/motor_gui_autogen/mocs_compilation.cpp" > CMakeFiles/motor_gui.dir/motor_gui_autogen/mocs_compilation.cpp.i
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/build/motor_gui_autogen/mocs_compilation.cpp" > CMakeFiles/motor_gui.dir/motor_gui_autogen/mocs_compilation.cpp.i
 
 CMakeFiles/motor_gui.dir/motor_gui_autogen/mocs_compilation.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/motor_gui.dir/motor_gui_autogen/mocs_compilation.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/build/motor_gui_autogen/mocs_compilation.cpp" -o CMakeFiles/motor_gui.dir/motor_gui_autogen/mocs_compilation.cpp.s
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/build/motor_gui_autogen/mocs_compilation.cpp" -o CMakeFiles/motor_gui.dir/motor_gui_autogen/mocs_compilation.cpp.s
 
 CMakeFiles/motor_gui.dir/src/main.cpp.o: CMakeFiles/motor_gui.dir/flags.make
 CMakeFiles/motor_gui.dir/src/main.cpp.o: /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/src/main.cpp
 CMakeFiles/motor_gui.dir/src/main.cpp.o: CMakeFiles/motor_gui.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/motor_gui.dir/src/main.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/motor_gui.dir/src/main.cpp.o -MF CMakeFiles/motor_gui.dir/src/main.cpp.o.d -o CMakeFiles/motor_gui.dir/src/main.cpp.o -c "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/src/main.cpp"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/motor_gui.dir/src/main.cpp.o -MF CMakeFiles/motor_gui.dir/src/main.cpp.o.d -o CMakeFiles/motor_gui.dir/src/main.cpp.o -c "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/src/main.cpp"
 
 CMakeFiles/motor_gui.dir/src/main.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/motor_gui.dir/src/main.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/src/main.cpp" > CMakeFiles/motor_gui.dir/src/main.cpp.i
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/src/main.cpp" > CMakeFiles/motor_gui.dir/src/main.cpp.i
 
 CMakeFiles/motor_gui.dir/src/main.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/motor_gui.dir/src/main.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/src/main.cpp" -o CMakeFiles/motor_gui.dir/src/main.cpp.s
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/src/main.cpp" -o CMakeFiles/motor_gui.dir/src/main.cpp.s
 
 CMakeFiles/motor_gui.dir/src/MainWindow.cpp.o: CMakeFiles/motor_gui.dir/flags.make
 CMakeFiles/motor_gui.dir/src/MainWindow.cpp.o: /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/src/MainWindow.cpp
 CMakeFiles/motor_gui.dir/src/MainWindow.cpp.o: CMakeFiles/motor_gui.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/motor_gui.dir/src/MainWindow.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/motor_gui.dir/src/MainWindow.cpp.o -MF CMakeFiles/motor_gui.dir/src/MainWindow.cpp.o.d -o CMakeFiles/motor_gui.dir/src/MainWindow.cpp.o -c "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/src/MainWindow.cpp"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/motor_gui.dir/src/MainWindow.cpp.o -MF CMakeFiles/motor_gui.dir/src/MainWindow.cpp.o.d -o CMakeFiles/motor_gui.dir/src/MainWindow.cpp.o -c "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/src/MainWindow.cpp"
 
 CMakeFiles/motor_gui.dir/src/MainWindow.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/motor_gui.dir/src/MainWindow.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/src/MainWindow.cpp" > CMakeFiles/motor_gui.dir/src/MainWindow.cpp.i
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/src/MainWindow.cpp" > CMakeFiles/motor_gui.dir/src/MainWindow.cpp.i
 
 CMakeFiles/motor_gui.dir/src/MainWindow.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/motor_gui.dir/src/MainWindow.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/src/MainWindow.cpp" -o CMakeFiles/motor_gui.dir/src/MainWindow.cpp.s
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/src/MainWindow.cpp" -o CMakeFiles/motor_gui.dir/src/MainWindow.cpp.s
 
 CMakeFiles/motor_gui.dir/src/MotorWorker.cpp.o: CMakeFiles/motor_gui.dir/flags.make
 CMakeFiles/motor_gui.dir/src/MotorWorker.cpp.o: /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/src/MotorWorker.cpp
 CMakeFiles/motor_gui.dir/src/MotorWorker.cpp.o: CMakeFiles/motor_gui.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/motor_gui.dir/src/MotorWorker.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/motor_gui.dir/src/MotorWorker.cpp.o -MF CMakeFiles/motor_gui.dir/src/MotorWorker.cpp.o.d -o CMakeFiles/motor_gui.dir/src/MotorWorker.cpp.o -c "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/src/MotorWorker.cpp"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/motor_gui.dir/src/MotorWorker.cpp.o -MF CMakeFiles/motor_gui.dir/src/MotorWorker.cpp.o.d -o CMakeFiles/motor_gui.dir/src/MotorWorker.cpp.o -c "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/src/MotorWorker.cpp"
 
 CMakeFiles/motor_gui.dir/src/MotorWorker.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/motor_gui.dir/src/MotorWorker.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/src/MotorWorker.cpp" > CMakeFiles/motor_gui.dir/src/MotorWorker.cpp.i
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/src/MotorWorker.cpp" > CMakeFiles/motor_gui.dir/src/MotorWorker.cpp.i
 
 CMakeFiles/motor_gui.dir/src/MotorWorker.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/motor_gui.dir/src/MotorWorker.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/src/MotorWorker.cpp" -o CMakeFiles/motor_gui.dir/src/MotorWorker.cpp.s
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/src/MotorWorker.cpp" -o CMakeFiles/motor_gui.dir/src/MotorWorker.cpp.s
 
 CMakeFiles/motor_gui.dir/src/MotorPanel.cpp.o: CMakeFiles/motor_gui.dir/flags.make
 CMakeFiles/motor_gui.dir/src/MotorPanel.cpp.o: /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/src/MotorPanel.cpp
 CMakeFiles/motor_gui.dir/src/MotorPanel.cpp.o: CMakeFiles/motor_gui.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/motor_gui.dir/src/MotorPanel.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/motor_gui.dir/src/MotorPanel.cpp.o -MF CMakeFiles/motor_gui.dir/src/MotorPanel.cpp.o.d -o CMakeFiles/motor_gui.dir/src/MotorPanel.cpp.o -c "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/src/MotorPanel.cpp"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/motor_gui.dir/src/MotorPanel.cpp.o -MF CMakeFiles/motor_gui.dir/src/MotorPanel.cpp.o.d -o CMakeFiles/motor_gui.dir/src/MotorPanel.cpp.o -c "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/src/MotorPanel.cpp"
 
 CMakeFiles/motor_gui.dir/src/MotorPanel.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/motor_gui.dir/src/MotorPanel.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/src/MotorPanel.cpp" > CMakeFiles/motor_gui.dir/src/MotorPanel.cpp.i
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/src/MotorPanel.cpp" > CMakeFiles/motor_gui.dir/src/MotorPanel.cpp.i
 
 CMakeFiles/motor_gui.dir/src/MotorPanel.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/motor_gui.dir/src/MotorPanel.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/src/MotorPanel.cpp" -o CMakeFiles/motor_gui.dir/src/MotorPanel.cpp.s
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/src/MotorPanel.cpp" -o CMakeFiles/motor_gui.dir/src/MotorPanel.cpp.s
 
 CMakeFiles/motor_gui.dir/ControlLib/src/can.cpp.o: CMakeFiles/motor_gui.dir/flags.make
 CMakeFiles/motor_gui.dir/ControlLib/src/can.cpp.o: /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/can.cpp
 CMakeFiles/motor_gui.dir/ControlLib/src/can.cpp.o: CMakeFiles/motor_gui.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/motor_gui.dir/ControlLib/src/can.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/motor_gui.dir/ControlLib/src/can.cpp.o -MF CMakeFiles/motor_gui.dir/ControlLib/src/can.cpp.o.d -o CMakeFiles/motor_gui.dir/ControlLib/src/can.cpp.o -c "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/can.cpp"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/motor_gui.dir/ControlLib/src/can.cpp.o -MF CMakeFiles/motor_gui.dir/ControlLib/src/can.cpp.o.d -o CMakeFiles/motor_gui.dir/ControlLib/src/can.cpp.o -c "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/can.cpp"
 
 CMakeFiles/motor_gui.dir/ControlLib/src/can.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/motor_gui.dir/ControlLib/src/can.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/can.cpp" > CMakeFiles/motor_gui.dir/ControlLib/src/can.cpp.i
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/can.cpp" > CMakeFiles/motor_gui.dir/ControlLib/src/can.cpp.i
 
 CMakeFiles/motor_gui.dir/ControlLib/src/can.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/motor_gui.dir/ControlLib/src/can.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/can.cpp" -o CMakeFiles/motor_gui.dir/ControlLib/src/can.cpp.s
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/can.cpp" -o CMakeFiles/motor_gui.dir/ControlLib/src/can.cpp.s
 
 CMakeFiles/motor_gui.dir/ControlLib/src/controller.cpp.o: CMakeFiles/motor_gui.dir/flags.make
 CMakeFiles/motor_gui.dir/ControlLib/src/controller.cpp.o: /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/controller.cpp
 CMakeFiles/motor_gui.dir/ControlLib/src/controller.cpp.o: CMakeFiles/motor_gui.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/motor_gui.dir/ControlLib/src/controller.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/motor_gui.dir/ControlLib/src/controller.cpp.o -MF CMakeFiles/motor_gui.dir/ControlLib/src/controller.cpp.o.d -o CMakeFiles/motor_gui.dir/ControlLib/src/controller.cpp.o -c "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/controller.cpp"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/motor_gui.dir/ControlLib/src/controller.cpp.o -MF CMakeFiles/motor_gui.dir/ControlLib/src/controller.cpp.o.d -o CMakeFiles/motor_gui.dir/ControlLib/src/controller.cpp.o -c "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/controller.cpp"
 
 CMakeFiles/motor_gui.dir/ControlLib/src/controller.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/motor_gui.dir/ControlLib/src/controller.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/controller.cpp" > CMakeFiles/motor_gui.dir/ControlLib/src/controller.cpp.i
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/controller.cpp" > CMakeFiles/motor_gui.dir/ControlLib/src/controller.cpp.i
 
 CMakeFiles/motor_gui.dir/ControlLib/src/controller.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/motor_gui.dir/ControlLib/src/controller.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/controller.cpp" -o CMakeFiles/motor_gui.dir/ControlLib/src/controller.cpp.s
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/controller.cpp" -o CMakeFiles/motor_gui.dir/ControlLib/src/controller.cpp.s
 
 CMakeFiles/motor_gui.dir/ControlLib/src/dji_motor.cpp.o: CMakeFiles/motor_gui.dir/flags.make
 CMakeFiles/motor_gui.dir/ControlLib/src/dji_motor.cpp.o: /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/dji_motor.cpp
 CMakeFiles/motor_gui.dir/ControlLib/src/dji_motor.cpp.o: CMakeFiles/motor_gui.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/motor_gui.dir/ControlLib/src/dji_motor.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/motor_gui.dir/ControlLib/src/dji_motor.cpp.o -MF CMakeFiles/motor_gui.dir/ControlLib/src/dji_motor.cpp.o.d -o CMakeFiles/motor_gui.dir/ControlLib/src/dji_motor.cpp.o -c "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/dji_motor.cpp"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/motor_gui.dir/ControlLib/src/dji_motor.cpp.o -MF CMakeFiles/motor_gui.dir/ControlLib/src/dji_motor.cpp.o.d -o CMakeFiles/motor_gui.dir/ControlLib/src/dji_motor.cpp.o -c "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/dji_motor.cpp"
 
 CMakeFiles/motor_gui.dir/ControlLib/src/dji_motor.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/motor_gui.dir/ControlLib/src/dji_motor.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/dji_motor.cpp" > CMakeFiles/motor_gui.dir/ControlLib/src/dji_motor.cpp.i
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/dji_motor.cpp" > CMakeFiles/motor_gui.dir/ControlLib/src/dji_motor.cpp.i
 
 CMakeFiles/motor_gui.dir/ControlLib/src/dji_motor.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/motor_gui.dir/ControlLib/src/dji_motor.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/dji_motor.cpp" -o CMakeFiles/motor_gui.dir/ControlLib/src/dji_motor.cpp.s
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/dji_motor.cpp" -o CMakeFiles/motor_gui.dir/ControlLib/src/dji_motor.cpp.s
 
 CMakeFiles/motor_gui.dir/ControlLib/src/pid.cpp.o: CMakeFiles/motor_gui.dir/flags.make
 CMakeFiles/motor_gui.dir/ControlLib/src/pid.cpp.o: /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/pid.cpp
 CMakeFiles/motor_gui.dir/ControlLib/src/pid.cpp.o: CMakeFiles/motor_gui.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/motor_gui.dir/ControlLib/src/pid.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/motor_gui.dir/ControlLib/src/pid.cpp.o -MF CMakeFiles/motor_gui.dir/ControlLib/src/pid.cpp.o.d -o CMakeFiles/motor_gui.dir/ControlLib/src/pid.cpp.o -c "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/pid.cpp"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/motor_gui.dir/ControlLib/src/pid.cpp.o -MF CMakeFiles/motor_gui.dir/ControlLib/src/pid.cpp.o.d -o CMakeFiles/motor_gui.dir/ControlLib/src/pid.cpp.o -c "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/pid.cpp"
 
 CMakeFiles/motor_gui.dir/ControlLib/src/pid.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/motor_gui.dir/ControlLib/src/pid.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/pid.cpp" > CMakeFiles/motor_gui.dir/ControlLib/src/pid.cpp.i
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/pid.cpp" > CMakeFiles/motor_gui.dir/ControlLib/src/pid.cpp.i
 
 CMakeFiles/motor_gui.dir/ControlLib/src/pid.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/motor_gui.dir/ControlLib/src/pid.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/pid.cpp" -o CMakeFiles/motor_gui.dir/ControlLib/src/pid.cpp.s
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/pid.cpp" -o CMakeFiles/motor_gui.dir/ControlLib/src/pid.cpp.s
 
 CMakeFiles/motor_gui.dir/ControlLib/src/user_lib.cpp.o: CMakeFiles/motor_gui.dir/flags.make
 CMakeFiles/motor_gui.dir/ControlLib/src/user_lib.cpp.o: /home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/user_lib.cpp
 CMakeFiles/motor_gui.dir/ControlLib/src/user_lib.cpp.o: CMakeFiles/motor_gui.dir/compiler_depend.ts
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir="/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/build/CMakeFiles" --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/motor_gui.dir/ControlLib/src/user_lib.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/motor_gui.dir/ControlLib/src/user_lib.cpp.o -MF CMakeFiles/motor_gui.dir/ControlLib/src/user_lib.cpp.o.d -o CMakeFiles/motor_gui.dir/ControlLib/src/user_lib.cpp.o -c "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/user_lib.cpp"
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/motor_gui.dir/ControlLib/src/user_lib.cpp.o -MF CMakeFiles/motor_gui.dir/ControlLib/src/user_lib.cpp.o.d -o CMakeFiles/motor_gui.dir/ControlLib/src/user_lib.cpp.o -c "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/user_lib.cpp"
 
 CMakeFiles/motor_gui.dir/ControlLib/src/user_lib.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/motor_gui.dir/ControlLib/src/user_lib.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/user_lib.cpp" > CMakeFiles/motor_gui.dir/ControlLib/src/user_lib.cpp.i
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/user_lib.cpp" > CMakeFiles/motor_gui.dir/ControlLib/src/user_lib.cpp.i
 
 CMakeFiles/motor_gui.dir/ControlLib/src/user_lib.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/motor_gui.dir/ControlLib/src/user_lib.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/user_lib.cpp" -o CMakeFiles/motor_gui.dir/ControlLib/src/user_lib.cpp.s
+	/usr/bin/g++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S "/home/daocunbaoyue/桌面/motor_gui-master3.0(副本)/ControlLib/src/user_lib.cpp" -o CMakeFiles/motor_gui.dir/ControlLib/src/user_lib.cpp.s
 
 # Object files for target motor_gui
 motor_gui_OBJECTS = \
